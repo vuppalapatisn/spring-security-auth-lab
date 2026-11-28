@@ -1,0 +1,13 @@
+server:
+  port: 8083
+  servlet:
+    session:
+      timeout: 15m                 # idle timeout of the server-side session
+      cookie:
+        name: AUTHLAB_SESSION
+        http-only: true            # JavaScript cannot read the cookie (limits XSS damage)
+        same-site: lax             # basic CSRF defence-in-depth
+        secure: false              # SET TO true IN PRODUCTION (HTTPS only)
+spring:
+  application:
+    name: session-cookie

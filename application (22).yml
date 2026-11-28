@@ -1,0 +1,13 @@
+server:
+  port: 8085
+spring:
+  application:
+    name: access-refresh-token
+app:
+  jwt:
+    secret: ${JWT_SECRET:dev-only-secret-do-not-use-in-production-0123456789}
+    issuer: https://auth-lab.example.com
+    access-ttl-seconds: 30       # DEMO value so you can watch it expire. Real systems: 15 min - 1 hour
+  refresh:
+    ttl-seconds: 604800          # 7 days
+    cookie-secure: false         # SET TO true IN PRODUCTION (HTTPS only)

@@ -1,0 +1,21 @@
+# ----- Client application #2: start with  -Dspring-boot.run.profiles=app2  -----
+server:
+  port: 8072
+  servlet:
+    session:
+      cookie:
+        name: APPTWO_SESSION
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          app-two:
+            provider: auth-lab
+            client-id: app-two
+            client-secret: ${APP_TWO_SECRET:app-two-secret}
+            authorization-grant-type: authorization_code
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            scope: openid,profile,photos.read
+app:
+  registration-id: app-two

@@ -1,0 +1,27 @@
+# ----- Client application #1 (default profile) -----
+server:
+  port: 8071
+  servlet:
+    session:
+      cookie:
+        name: APPONE_SESSION        # every app on "localhost" needs its own cookie name
+spring:
+  application:
+    name: oidc-client
+  security:
+    oauth2:
+      client:
+        registration:
+          app-one:
+            provider: auth-lab
+            client-id: app-one
+            client-secret: ${APP_ONE_SECRET:app-one-secret}
+            authorization-grant-type: authorization_code
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            scope: openid,profile,photos.read
+        provider:
+          auth-lab:
+            issuer-uri: http://localhost:9000     # the IdP must be running first: endpoints are discovered from it
+app:
+  registration-id: app-one
+  resource-server-url: http://localhost:9000

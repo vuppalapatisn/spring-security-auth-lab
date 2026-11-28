@@ -1,0 +1,9 @@
+server:
+  port: 9000
+  servlet:
+    session:
+      cookie:
+        name: AUTHSERVER_SESSION   # distinct name: cookies are shared across ports on "localhost", so every app needs its own cookie name
+spring:
+  application:
+    name: oauth2-authorization-server
